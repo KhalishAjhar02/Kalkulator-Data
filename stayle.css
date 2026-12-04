@@ -426,6 +426,80 @@ tr.active td { background: color-mix(in srgb, var(--brand-a) 10%, transparent); 
 tr:last-child td { border-bottom: 0; }
 .note { color: var(--muted); font-size: 12px; text-align: center; margin: 4px 8px 0; }
 
+/* ---- Tata letak menyamping & tampilan ringkas (layar lebar, Transfer & Video) ---- */
+@media (min-width: 860px) {
+  body[data-page="transfer"] main,
+  body[data-page="video"] main { max-width: 860px; padding-top: 20px; }
+
+  /* Transfer: satu layar penuh tanpa scroll. Form 2 kolom di kiri, hasil di kanan */
+  body[data-page="transfer"] main { max-width: 1040px; padding-top: 8px; padding-bottom: 8px; }
+  #view-transfer .card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 10px 22px;
+    align-items: start;
+    padding: 14px 18px;
+  }
+  #view-transfer .card > header { grid-column: 1 / -1; }
+  #view-transfer h1 { font-size: 1.5rem; margin: 0 0 4px; }
+  #view-transfer .lead { font-size: 12px; max-width: 90ch; }
+  #view-transfer .form {
+    grid-column: 1; grid-row: 2 / span 2;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px 12px; align-content: start;
+  }
+  #view-transfer .form > .field:nth-child(1) { order: 1; }                /* Storage sumber */
+  #view-transfer .form > .field:nth-child(4) { order: 2; }                /* Storage tujuan */
+  #view-transfer .form > .field:nth-child(5) { order: 3; }                /* Ukuran data */
+  #view-transfer .form > .field:nth-child(6) { order: 4; }                /* Jenis data */
+  #view-transfer .form > .field:nth-child(2) { order: 5; grid-column: 1 / -1; } /* Port */
+  #view-transfer .form > .field:nth-child(3) { order: 6; grid-column: 1 / -1; } /* Kabel */
+  #view-transfer .form > fieldset { order: 7; grid-column: 1 / -1; }          /* Mode */
+  #view-transfer .field { gap: 5px; min-width: 0; }
+  #view-transfer .field > label, #view-transfer legend { font-size: 12px; }
+  #view-transfer select, #view-transfer input[type="number"] {
+    padding: 8px 10px; padding-right: 30px; font-size: 13px; border-radius: 10px;
+    background-position: right 10px center;
+  }
+  #view-transfer input[type="number"] { font-size: 15px; }
+  #view-transfer .row-conn > select:first-child { flex: 0 0 132px; width: 132px; padding-right: 30px; background-position: right 10px center; }
+  #view-transfer .seg label { padding: 7px 10px; font-size: 13px; }
+  #view-transfer .headline { grid-column: 2; grid-row: 2; }
+  #view-transfer .time { font-size: 1.5rem; }
+  #view-transfer .speed { font-size: 13px; }
+  #view-transfer .details { grid-column: 2; grid-row: 3; gap: 10px; padding-top: 10px; }
+  #view-transfer .verdict { font-size: 12px; padding: 8px 10px; }
+  #view-transfer .kicker { font-size: 11px; margin-bottom: 4px; }
+  #view-transfer .stages { gap: 8px; }
+  #view-transfer .stage .name { font-size: 13px; }
+  #view-transfer .stage .val { font-size: 12px; }
+  #view-transfer .track { height: 7px; }
+  #view-transfer .notes { font-size: 11px; gap: 2px; }
+
+  /* Video: input durasi & kualitas + hasil di kiri, tabel di kanan (tinggi penuh) */
+  #view-video .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 14px; align-items: start; }
+  #view-video .hero { grid-column: 1 / -1; padding: 16px 20px; }
+  #view-video .hero h1 { font-size: 1.5rem; }
+  #view-video .hero p { font-size: 13px; }
+  #view-video .vcard { padding: 14px; }
+  #view-video .vcard h2 { font-size: 0.72rem; margin-bottom: 10px; }
+  #view-video h2[style] { margin-top: 14px !important; }
+  #view-video .grid3 { gap: 8px; }
+  #view-video .grid3 label { font-size: 12px; gap: 4px; }
+  #view-video .grid3 input { font-size: 15px; padding: 9px 10px; }
+  #view-video .chips { gap: 8px; margin-top: 10px; }
+  #view-video .chip { font-size: 13px; padding: 9px 6px; border-radius: 11px; gap: 6px; }
+  #view-video .big { font-size: 2rem; }
+  #view-video .meta { font-size: 13px; }
+  #view-video table { font-size: 13px; }
+  #view-video th, #view-video td { padding: 7px 6px; }
+  #view-video .wrap > section:nth-of-type(1) { grid-column: 1; grid-row: 2; }
+  #view-video .wrap > section:nth-of-type(2) { grid-column: 1; grid-row: 3; }
+  #view-video .wrap > section:nth-of-type(3) { grid-column: 2; grid-row: 2 / span 2; display: flex; flex-direction: column; }
+  #view-video .wrap > section:nth-of-type(3) .scroll { flex: 1; }
+  #view-video .wrap > .note { grid-column: 1 / -1; }
+}
+
 @media (max-width: 420px) {
   .card, .vcard { padding: 18px; }
   .grid3 { grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
