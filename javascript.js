@@ -245,9 +245,11 @@
       const resultBox = $('dlResult');
       const timeResult = $('dlTime');
       const detailResult = $('dlDetail');
+      const finishResult = $('dlFinish');
 
       if (isNaN(fileSizeInput) || isNaN(speedInput) || fileSizeInput <= 0 || speedInput <= 0) {
         resultBox.classList.add('show');
+        finishResult.textContent = '';
         timeResult.textContent = 'Data belum lengkap';
         timeResult.style.color = 'var(--bad)';
         detailResult.textContent = 'Isi ukuran file dan kecepatan internet dengan angka yang valid.';
@@ -274,6 +276,7 @@
 
       if (effectiveSpeed <= 0) {
         resultBox.classList.add('show');
+        finishResult.textContent = '';
         timeResult.style.color = 'var(--bad)';
         timeResult.textContent = 'Tidak valid';
         detailResult.textContent = 'Kecepatan efektif nol, cek input kembali.';
@@ -294,6 +297,14 @@
         const menit = Math.round((totalSeconds % 3600) / 60);
         displayTime = jam + ' jam ' + menit + ' menit';
       }
+
+      // Jam selesai = jam sekarang + durasi (jam lokal perangkat, sama dengan jam di navbar)
+      const now = new Date();
+      const finishAt = new Date(now.getTime() + totalSeconds * 1000);
+      const sameDay = finishAt.toDateString() === now.toDateString();
+      const tanggal = sameDay ? '' : finishAt.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'short' }) + ' ';
+      const jamSelesai = finishAt.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+      finishResult.textContent = 'Selesai ' + tanggal + 'pukul ' + jamSelesai;
 
       timeResult.style.color = 'var(--ok)';
       timeResult.textContent = displayTime;
